@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Tom Ng — 2026 Marathon Training Plan</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:Arial,sans-serif;background:#eceff1;padding:12px;font-size:12px;color:#1a1a1a;}
+h2{font-size:15px;color:#0d47a1;margin:18px 0 8px;padding-left:9px;border-left:4px solid #0d47a1;}
+h3{font-size:12px;color:#37474f;margin:10px 0 6px;}
+/* HEADER */
+.hdr{background:linear-gradient(135deg,#0d47a1,#1565c0);color:#fff;padding:18px 22px;border-radius:10px;margin-bottom:14px;}
+.hdr h1{font-size:21px;margin-bottom:3px;}
+.hdr p{font-size:11px;opacity:.85;}
+.races{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;}
+.rp{background:rgba(255,255,255,.2);border-radius:16px;padding:3px 10px;font-size:10px;font-weight:bold;}
+/* CARD GRID */
+.ig{display:grid;grid-template-columns:repeat(auto-fit,minmax(195px,1fr));gap:10px;margin-bottom:14px;}
+.card{background:#fff;border-radius:8px;padding:12px;box-shadow:0 1px 4px rgba(0,0,0,.1);}
+.card h3{color:#0d47a1;font-size:11px;font-weight:bold;border-bottom:1px solid #e3f2fd;padding-bottom:4px;margin-bottom:6px;text-transform:uppercase;}
+.card table{width:100%;}
+.card td{padding:2px 0;font-size:10px;}
+.card td:first-child{font-weight:bold;color:#555;width:52%;}
+.card td:last-child{color:#1565c0;}
+/* LEGEND */
+.lg{background:#fff;border-radius:8px;padding:10px 12px;margin-bottom:14px;box-shadow:0 1px 4px rgba(0,0,0,.1);}
+.lg-items{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;}
+.li{display:flex;align-items:center;gap:4px;font-size:10px;}
+.ld{width:13px;height:13px;border-radius:2px;flex-shrink:0;}
+/* BIG TABLES */
+.bigtbl{width:100%;border-collapse:collapse;margin-bottom:6px;font-size:10px;}
+.bigtbl th{padding:5px 7px;text-align:left;color:#fff;}
+.bigtbl td{padding:4px 7px;border-bottom:1px solid #eee;vertical-align:top;}
+.bigtbl tr:nth-child(even){background:#fafafa;}
+.th-r{background:#b71c1c;}
+.th-b{background:#0d47a1;}
+.th-g{background:#1b5e20;}
+.skip-row td{background:#fff8f8;color:#c62828;font-style:italic;}
+.s-retire{background:#ffebee;}
+.s-soon{background:#fff8e1;}
+.s-ok{background:#f1f8e9;}
+.s-new{background:#e8f5e9;}
+.bold{font-weight:bold;}
+/* WEEK CARDS */
+.wcard{background:#fff;border-radius:8px;margin-bottom:10px;box-shadow:0 1px 4px rgba(0,0,0,.1);overflow:hidden;}
+.wh{display:flex;justify-content:space-between;align-items:center;padding:7px 13px;color:#fff;font-size:11px;font-weight:bold;}
+.wh-b{background:#1565c0;}
+.wh-bu{background:#2e7d32;}
+.wh-p{background:#e65100;}
+.wh-t{background:#6a1b9a;}
+.wh-r{background:#b71c1c;}
+.wh-rc{background:#455a64;}
+.wkm{background:rgba(255,255,255,.25);padding:2px 8px;border-radius:10px;font-size:10px;}
+.wg{display:grid;grid-template-columns:repeat(7,1fr);}
+.dc{padding:6px 5px;border-right:1px solid #f0f0f0;min-height:90px;}
+.dc:last-child{border-right:none;}
+.dn{font-size:9px;font-weight:bold;color:#999;text-transform:uppercase;margin-bottom:4px;}
+/* ACTIVITY CELLS */
+.act{border-radius:4px;padding:4px 5px;margin-bottom:3px;font-size:10px;line-height:1.4;}
+.at{font-weight:bold;font-size:10px;}
+.as{font-size:9px;margin-top:1px;}
+.ashoe{font-style:italic;opacity:.72;font-size:9px;}
+.aw{color:#c62828;font-weight:bold;font-size:9px;}
+/* COLOURS */
+.ae{background:#bbdefb;color:#0d47a1;}
+.at2{background:#1976d2;color:#fff;}
+.at2 .as,.at2 .ashoe{color:rgba(255,255,255,.8);}
+.al{background:#0d47a1;color:#fff;}
+.al .as,.al .ashoe,.al .aw{color:rgba(255,255,255,.85);}
+.al .aw{color:#ffcc80;}
+.aup{background:#ffcdd2;color:#b71c1c;}
+.alo{background:#ef9a9a;color:#b71c1c;}
+.awk{background:#fff9c4;color:#827717;}
+.asw{background:#c8e6c9;color:#1b5e20;}
+.arc{background:#7b1fa2;color:#fff;}
+.arc .as,.arc .ashoe{color:rgba(255,255,255,.8);}
+.art{background:#fafafa;color:#aaa;border:1px dashed #ddd;}
+.atv{background:#e8eaf6;color:#283593;}
+.acr{background:#b2dfdb;color:#004d40;}
+.arel{background:#4a148c;color:#fff;}
+.arel .as,.arel .ashoe{color:rgba(255,255,255,.8);}
+/* STRETCHING */
+.sg{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px;}
+.sc{background:#fff8e1;border-radius:8px;padding:11px;}
+.sc h4{color:#bf360c;font-size:11px;margin-bottom:7px;border-bottom:1px solid #ffe082;padding-bottom:3px;}
+.sc ul{list-style:none;padding:0;}
+.sc li{font-size:10px;padding:2px 0;}
+.sc li::before{content:"▸ ";color:#e65100;}
+/* MISC */
+.note{font-size:10px;color:#666;margin-bottom:10px;background:#fff;padding:8px 10px;border-left:3px solid #90a4ae;border-radius:4px;}
+.prog{background:#e8f5e9;border-radius:8px;padding:10px 12px;font-size:10px;margin-bottom:14px;}
+.prog h4{color:#1b5e20;margin-bottom:5px;font-size:11px;}
+.prog li{margin:3px 0;}
+@media(max-width:640px){.wg{grid-template-columns:1fr;}.sg{grid-template-columns:1fr;}}
+@media print{body{background:#fff;padding:0;font-size:9px;}.wcard{page-break-inside:avoid;}}
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════ HEADER ═══════════════════ -->
+<div class="hdr">
+  <h1>🏃 Tom Ng — 2026 Marathon Training Plan</h1>
+  <p>51 · 173 cm · 73.3 kg · 16.1% fat · Resting HR 41–54 · Max HR 177 · HK → GC → Sydney → Berlin → Amsterdam</p>
+  <div class="races">
+    <span class="rp">⚡ Brisbane Relay — Sat 9 May</span>
+    <span class="rp">🟣 GC Half — Sat 4 Jul</span>
+    <span class="rp">🟣 GC Full — Sun 5 Jul</span>
+    <span class="rp">🔵 Sydney — Sun 30 Aug</span>
+    <span class="rp">🔵 Berlin — Sun 27 Sep</span>
+    <span class="rp">🔵 Amsterdam — ~Sun 18 Oct</span>
+  </div>
+</div>
+
+<!-- ═══════════════════ REFERENCE CARDS ═══════════════════ -->
+<h2>📊 Key Reference — Read Before Every Session</h2>
+<div class="ig">
+  <div class="card"><h3>💓 Heart Rate Zones (YOUR DATA)</h3>
+    <table>
+      <tr><td>Z1 Recovery</td><td>112–125 bpm</td></tr>
+      <tr><td>Z2 Easy (80% of runs)</td><td>125–138 bpm</td></tr>
+      <tr><td>Z3 Marathon Pace</td><td>138–151 bpm</td></tr>
+      <tr><td>Z4 Tempo / Hard</td><td>151–164 bpm</td></tr>
+      <tr><td>Z5 Max (intervals)</td><td>164–177 bpm</td></tr>
+    </table>
+  </div>
+  <div class="card"><h3>🏃 Target Paces (Goal: 4:30 GC)</h3>
+    <table>
+      <tr><td>Easy run</td><td>6:30–7:30 /km</td></tr>
+      <tr><td>Long run</td><td>6:45–7:15 /km</td></tr>
+      <tr><td>Marathon pace</td><td>6:15–6:30 /km</td></tr>
+      <tr><td>Tempo</td><td>5:50–6:10 /km</td></tr>
+      <tr><td>🌡️ May–Jun rule</td><td>HR zones ONLY — forget pace</td></tr>
+    </table>
+  </div>
+  <div class="card"><h3>🌡️ HK Heat / Typhoon Rules</h3>
+    <table>
+      <tr><td>March</td><td>✅ Any time, 18–22°C</td></tr>
+      <tr><td>April</td><td>🟡 Evening best, 22–27°C</td></tr>
+      <tr><td>May</td><td>🔴 Before 6:30am or 8pm</td></tr>
+      <tr><td>June</td><td>🔴🔴 Long runs before 5:30am</td></tr>
+      <tr><td>Rainy day</td><td>Treadmill up to 10km</td></tr>
+      <tr><td>T8+</td><td>🚫 REST — gym closed</td></tr>
+    </table>
+  </div>
+  <div class="card"><h3>💧 Gel / Wall Prevention Strategy</h3>
+    <table>
+      <tr><td>First gel</td><td>45 min into run</td></tr>
+      <tr><td>Then every</td><td>30–40 min after that</td></tr>
+      <tr><td>Half marathon</td><td>2 gels + electrolytes</td></tr>
+      <tr><td>Full marathon</td><td>5–6 gels + electrolytes</td></tr>
+      <tr><td>Practice in</td><td>ALL long runs &gt;16km</td></tr>
+      <tr><td>Drink</td><td>Every station — don't wait for thirst</td></tr>
+    </table>
+  </div>
+</div>
+
+<!-- ═══════════════════ LEGEND ═══════════════════ -->
+<div class="lg">
+  <h3>🎨 Colour Key</h3>
+  <div class="lg-items">
+    <div class="li"><div class="ld ae"></div>Easy Run (Z2)</div>
+    <div class="li"><div class="ld at2"></div>Tempo / Intervals (Z4–5)</div>
+    <div class="li"><div class="ld al"></div>Long Run (Z2)</div>
+    <div class="li"><div class="ld aup"></div>Upper Body Strength</div>
+    <div class="li"><div class="ld alo"></div>Lower Body + Core</div>
+    <div class="li"><div class="ld awk"></div>Walk / Hike</div>
+    <div class="li"><div class="ld asw"></div>Swimming</div>
+    <div class="li"><div class="ld arc"></div>RACE</div>
+    <div class="li"><div class="ld arel"></div>Relay Race</div>
+    <div class="li"><div class="ld atv"></div>Travel / Rest</div>
+    <div class="li"><div class="ld acr"></div>Cross-Train (Elliptical)</div>
+    <div class="li"><div class="ld art"></div>Rest Day</div>
+  </div>
+</div>
+
+<!-- ═══════════════════ STRENGTH WEIGHTS ═══════════════════ -->
+<h2>💪 Strength Plan — Safe Starting Weights (30% of Previous)</h2>
+<div class="note">⚠️ Starting at 30% is intentional. Tendons take 3–4× longer than muscles to adapt after a long break. If the last 2 reps feel easy, add 1–2 kg next session. Never skip form to add weight.</div>
+
+<div class="card" style="margin-bottom:14px;overflow-x:auto;">
+  <h3>UPPER BODY A — Monday (45 min) · Dead hang progression also below</h3>
+  <table class="bigtbl">
+    <tr><th class="th-r">Exercise</th><th class="th-r">Wk 1–2 (30%)</th><th class="th-r">Wk 4–5 (45%)</th><th class="th-r">Wk 8–9 (60%)</th><th class="th-r">Wk 13+ (72%)</th><th class="th-r">Notes (8yr-old friendly)</th></tr>
+    <tr><td>Lat Pulldown Machine</td><td>20 kg × 3 × 10</td><td>28 kg</td><td>38 kg</td><td>47 kg</td><td>Sit tall. Pull bar to chest. Squeeze your shoulder blades like you're cracking a nut!</td></tr>
+    <tr><td>Single-Arm DB Row</td><td>10 kg × 3 × 10 ea</td><td>14 kg</td><td>18 kg</td><td>22 kg</td><td>Knee on bench. Row like starting a lawnmower!</td></tr>
+    <tr><td>DB Floor Press</td><td>10 kg each × 3 × 10</td><td>13 kg</td><td>17 kg</td><td>20 kg</td><td>Safe alone — worst case just put DBs on floor. Like a push-up lying down.</td></tr>
+    <tr><td class="bold">Band Face Pull 🔑</td><td>Light × 3 × 15</td><td>Medium</td><td>Medium</td><td>Heavy</td><td>🔑 BEST shoulder exercise for you. Pull band to forehead, elbows high and wide.</td></tr>
+    <tr><td>Band External Rotation</td><td>Very light × 2 × 15 ea</td><td>Light</td><td>Light/med</td><td>Medium</td><td>Elbow at 90°. Rotate arm outward slowly like opening a door.</td></tr>
+    <tr><td class="bold">Dead Hang 🔑</td><td>3 × 20 sec</td><td>3 × 40 sec</td><td>3 × 50 sec + 3 negatives</td><td>3 × 60 sec + 5 negatives</td><td>Just hang! No pull needed yet. Spine decompresses. Great for shoulder too.</td></tr>
+    <tr><td>Plank</td><td>3 × 40 sec</td><td>3 × 55 sec</td><td>3 × 70 sec</td><td>3 × 85 sec</td><td>Straight as a plank of wood. Don't hold your breath!</td></tr>
+    <tr><td>Dead Bug</td><td>3 × 6 slow</td><td>3 × 8</td><td>3 × 10</td><td>3 × 12</td><td>Lie on back. Opposite arm + leg move together. Back stays FLAT on floor.</td></tr>
+    <tr class="skip-row"><td>❌ Side Lateral Raise</td><td colspan="4">SKIP — shoulder protection</td><td>Replace with Band Face Pull forever</td></tr>
+    <tr class="skip-row"><td>❌ Shoulder Press</td><td colspan="4">SKIP — shoulder protection</td><td>Reassess at Wk 9 if pain-free for 4 weeks</td></tr>
+  </table>
+
+  <h3 style="margin-top:12px;">LOWER BODY + CORE — Wednesday (45 min)</h3>
+  <table class="bigtbl">
+    <tr><th class="th-r">Exercise</th><th class="th-r">Wk 1–2</th><th class="th-r">Wk 4–5</th><th class="th-r">Wk 8–9</th><th class="th-r">Wk 13+</th><th class="th-r">Notes</th></tr>
+    <tr><td>Goblet Squat (DB at chest)</td><td>16 kg × 3 × 12</td><td>20 kg</td><td>24 kg</td><td>28 kg</td><td>Heels flat. Chest up. Sit back like sitting on a low chair.</td></tr>
+    <tr><td class="bold">Bulgarian Split Squat 🔑</td><td>BW × 3 × 8 ea</td><td>BW or 8 kg</td><td>10–12 kg</td><td>14–16 kg</td><td>🔑 Best knee protection move. Rear foot on bench, front foot forward. Drop knee down slowly.</td></tr>
+    <tr><td>DB Romanian Deadlift</td><td>12 kg ea × 3 × 10</td><td>16 kg</td><td>20 kg</td><td>24 kg</td><td>Soft knees. Hinge at hips. Feel hamstring stretch. Keep back straight.</td></tr>
+    <tr><td>Nordic Hamstring (eccentric only)</td><td>3 × 5 (lower 5 sec)</td><td>3 × 6</td><td>3 × 8</td><td>3 × 10</td><td>Kneel, tuck feet under heavy DB. Lower body forward SLOWLY. Catch with hands. Builds hamstring.</td></tr>
+    <tr><td class="bold">Single-Leg Calf Raise (on step) 🔑</td><td>3 × 15 ea BW</td><td>3 × 18 (hold 6 kg)</td><td>3 × 20 (hold 8 kg)</td><td>3 × 25 (hold 10 kg)</td><td>🔑 #1 plantar fascia treatment. Stand on edge of step. Full range up AND down.</td></tr>
+    <tr><td>Banded Clamshell</td><td>Light band × 3 × 15 ea</td><td>Medium</td><td>Medium/heavy</td><td>Heavy</td><td>Lie on side, knees bent, feet together. Open top knee like a clam shell.</td></tr>
+    <tr><td>Side Plank</td><td>3 × 30 sec ea</td><td>3 × 40 sec</td><td>3 × 50 sec</td><td>3 × 60 sec</td><td>Protects your IT band and right knee. Stack feet or stagger them.</td></tr>
+  </table>
+
+  <h3 style="margin-top:12px;">UPPER BODY B — Friday (30 min gym + 10 min mobility)</h3>
+  <table class="bigtbl">
+    <tr><th class="th-r">Exercise</th><th class="th-r">Wk 1–2</th><th class="th-r">Wk 4–5</th><th class="th-r">Wk 8–9</th><th class="th-r">Wk 13+</th><th class="th-r">Notes</th></tr>
+    <tr><td>Lat Pulldown (narrower grip)</td><td>18 kg × 3 × 10</td><td>25 kg</td><td>35 kg</td><td>44 kg</td><td>Slightly different angle to Upper A session. Targets lower lats.</td></tr>
+    <tr><td>Neutral DB Row (both arms)</td><td>10 kg × 3 × 10 ea</td><td>13 kg</td><td>16 kg</td><td>20 kg</td><td>Chest on incline bench. Row both arms together. Squeeze at top.</td></tr>
+    <tr><td>Close-Grip Push-ups</td><td>3 × 8</td><td>3 × 12</td><td>3 × 16</td><td>3 × 20</td><td>Hands shoulder-width, elbows tucked in. Great tricep work.</td></tr>
+    <tr><td>DB Hammer Curl</td><td>8 kg × 3 × 10 ea</td><td>10 kg</td><td>13 kg</td><td>16 kg</td><td>Thumbs pointing up. Easy on shoulder. Curl slowly up, control down.</td></tr>
+    <tr><td>Band Pull-Apart</td><td>Light × 3 × 15</td><td>Medium</td><td>Medium</td><td>Heavy</td><td>Arms straight in front. Pull band to chest. Squeeze shoulder blades.</td></tr>
+    <tr><td>Dead Hang (end of session)</td><td>2 × 25 sec</td><td>2 × 40 sec</td><td>2 × 55 sec</td><td>2 × 60 sec + 3 negatives</td><td>After upper body it feels amazing. Like hanging washing out to dry — just hang!</td></tr>
+  </table>
+</div>
+
+<!-- ═══════════════════ DEAD HANG PROGRESSION ═══════════════════ -->
+<div class="prog">
+  <h4>🧗 Dead Hang → Chin-Up Progression (17 weeks)</h4>
+  <ul>
+    <li><strong>Wk 1–4:</strong> Dead hang 3 × 20–45 sec (build up slowly, stop before grip fails)</li>
+    <li><strong>Wk 5–8:</strong> Dead hang 3 × 45–60 sec (target: hold 60 sec by end of Wk 8)</li>
+    <li><strong>Wk 9–12:</strong> Negatives — jump to top, lower in 8 slow seconds × 3–5 reps × 3 sets (no full pull yet)</li>
+    <li><strong>Wk 13–17:</strong> Band-assisted chin-ups 3–5 reps × 3 sets (use lat pulldown machine band or resistance band over bar)</li>
+    <li><strong>Post Gold Coast:</strong> Attempt unassisted chin-up — you'll likely succeed after 17 weeks of progression!</li>
+  </ul>
+</div>
+
+<!-- ═══════════════════ SHOE TABLE ═══════════════════ -->
+<h2>👟 Shoe Retirement Schedule (Carbon = 150km · Training = 300km)</h2>
+<div class="card" style="overflow-x:auto;margin-bottom:14px;">
+  <table class="bigtbl">
+    <tr><th class="th-b">Shoe</th><th class="th-b">Type</th><th class="th-b">Now</th><th class="th-b">Retire @</th><th class="th-b">Left</th><th class="th-b">Action / Race Assignment</th></tr>
+    <tr class="s-retire"><td class="bold">Brooks Glycerin Max</td><td>Easy trainer</td><td>283.5</td><td>300</td><td>16.5</td><td>🔴 USE FOR THU EASY RUNS WK 1–3 THEN RETIRE ✅</td></tr>
+    <tr class="s-retire"><td class="bold">ASICS Metaspeed Sky Paris</td><td>Carbon racer</td><td>125.5</td><td>150</td><td>24.5</td><td>🔴 2 TEMPO RUNS WK 1–2 → RETIRE by end Wk 3 ✅</td></tr>
+    <tr class="s-soon"><td class="bold">NB SC Trainer</td><td>Plated trainer</td><td>174.6</td><td>300</td><td>125</td><td>🟡 Saturday long runs Wk 1–7 → RETIRE end Wk 7 Sat (≈302km)</td></tr>
+    <tr class="s-soon"><td class="bold">Adidas Adizero Prime X3</td><td>Carbon max</td><td>86.6</td><td>150</td><td>63</td><td>🟡 Tempo runs Wk 5–11 → RETIRE end Wk 11 Tue (≈154km)</td></tr>
+    <tr class="s-ok"><td>Nike Vomero Premium</td><td>Easy trainer</td><td>81.3</td><td>300</td><td>219</td><td>🟢 Easy/Thu runs from Wk 4 (replace Brooks) → retire ~Aug</td></tr>
+    <tr class="s-ok"><td>PUMA Fast-R Nitro Elite 2 (J)</td><td>Carbon</td><td>60.7</td><td>150</td><td>89</td><td>🟢 Tempo Wk 5–8 alongside Adizero → retire ~Wk 9</td></tr>
+    <tr class="s-ok"><td>PUMA Fast-R Nitro Elite 2</td><td>Carbon</td><td>47.6</td><td>150</td><td>102</td><td>🟢 Tempo Wk 9–12 → retire ~Wk 13</td></tr>
+    <tr class="s-ok"><td>NB FuelCell SC Elite</td><td>Carbon plated</td><td>42.9</td><td>150</td><td>107</td><td>🟢 Quality training runs → use up through peak phase</td></tr>
+    <tr class="s-ok"><td>Adidas Adios Pro 4 Red</td><td>Carbon</td><td>42.1</td><td>150</td><td>108</td><td>🟢 Alternate tempo shoe alongside PUMA</td></tr>
+    <tr class="s-ok"><td>Adidas Adios Pro 4 Silver</td><td>Carbon</td><td>43.0</td><td>150</td><td>107</td><td>🟢 Alternate tempo shoe</td></tr>
+    <tr class="s-ok"><td>NB FuelCell (Pink)</td><td>Carbon plated</td><td>49.0</td><td>150</td><td>101</td><td>🟢 Training quality runs</td></tr>
+    <tr class="s-ok"><td>Nike Zoom Fly 6 (Black)</td><td>Plated trainer</td><td>19.6</td><td>300</td><td>280</td><td>🟢 Easy and recovery runs from Wk 4+</td></tr>
+    <tr class="s-new"><td class="bold">On Cloudboom Strike (White) ⭐</td><td>Carbon racer</td><td>29.2</td><td>150</td><td>121</td><td>⭐ Brisbane Relay (21.1km) → GC Half (21.1km) → 71.4km total → then Amsterdam (42.2km) = 113.6km ✅</td></tr>
+    <tr class="s-new"><td class="bold">Nike Alphafly 3 (White) ⭐</td><td>Carbon super</td><td>12.2</td><td>150</td><td>138</td><td>⭐ GC FULL MARATHON (Jul 5) → 12.2+42.2=54.4km → retire after GC or save for future</td></tr>
+    <tr class="s-new"><td class="bold">On Cloudboom Strike (Green) ⭐</td><td>Carbon racer</td><td>5.1</td><td>150</td><td>145</td><td>⭐ SYDNEY MARATHON (Aug 30) → 5.1+42.2=47.3km ✅</td></tr>
+    <tr class="s-new"><td class="bold">Adidas Pro Evo 1 ⭐</td><td>Carbon super</td><td>0</td><td>150</td><td>150</td><td>⭐ BERLIN MARATHON (Sep 27) → 0+42.2=42.2km ✅ Brand new!</td></tr>
+    <tr class="s-new"><td>Adidas Prime X Strung 2</td><td>Max cushion</td><td>0</td><td>300</td><td>300</td><td>🆕 Saturday long runs from Wk 8 onward (replace NB SC Trainer)</td></tr>
+    <tr class="s-new"><td>Nike Zoom Fly 6 (White)</td><td>Plated trainer</td><td>0</td><td>300</td><td>300</td><td>🆕 Easy to moderate training runs</td></tr>
+    <tr class="s-ok"><td>Li-ning Trail Hiking</td><td>Trail</td><td>90.9</td><td>~400</td><td>~309</td><td>🟢 Sunday hikes only</td></tr>
+  </table>
+</div>
+
+<!-- ═══════════════════ STRETCHING ═══════════════════ -->
+<h2>🧘 Stretching & Mobility — NON-NEGOTIABLE AT 51</h2>
+<div class="note">You currently do not stretch after runs. This single habit causes 60% of overuse injuries in masters runners. 10 minutes post-run = 10 minutes of injury prevention. This is medicine.</div>
+<div class="sg">
+  <div class="sc"><h4>🔥 PRE-RUN Warm-Up (5 min) — Moving Only, No Static Holds</h4>
+    <ul>
+      <li>Walk 2 min or very slow shuffle</li>
+      <li>Leg swings forward + back: 10 each leg</li>
+      <li>Leg swings side to side: 10 each leg</li>
+      <li>Hip circles: 10 each direction</li>
+      <li>High knees walking: 20 steps</li>
+      <li>Heel raises slow: 15 reps</li>
+      <li>Ankle circles: 8 each foot</li>
+      <li>Start VERY easy first km — do not rush to pace</li>
+    </ul>
+  </div>
+  <div class="sc"><h4>❄️ POST-RUN Cool-Down (10 min) — Hold 45 sec each side</h4>
+    <ul>
+      <li>Calf stretch straight leg (push against wall): 45s × each</li>
+      <li>Calf stretch bent knee (soleus / plantar fascia key!): 45s × each</li>
+      <li>Hip flexor lunge (kneel and lean forward): 45s × each side</li>
+      <li>Standing quad stretch: 45s × each</li>
+      <li>Hamstring reach: 45s × each (slight knee bend is fine)</li>
+      <li>IT band cross-leg lean: 30s × each side</li>
+      <li>Pigeon pose or figure-4: 60s × each side</li>
+      <li>Foam roller: calves → IT band → quads → glutes (60s each)</li>
+    </ul>
+  </div>
+  <div class="sc"><h4>🦶 Morning Foot Routine (2 min — before first step of day)</h4>
+    <ul>
+      <li>Ankle circles in bed: 20 each foot</li>
+      <li>Toe curls and spreads: 15 reps each foot</li>
+      <li>After standing: tennis ball roll under foot: 60s each</li>
+      <li>Calf stretch before walking — prevents plantar fascia pain</li>
+      <li>Single-leg calf raise on step edge: 20 each leg (DAILY)</li>
+    </ul>
+  </div>
+  <div class="sc"><h4>☔ Bad Weather + Typhoon Alternatives</h4>
+    <ul>
+      <li>Rain — runs ≤10km: Treadmill at 1% incline</li>
+      <li>Rain — runs &gt;10km: Treadmill 10km + elliptical remainder</li>
+      <li>Heavy rain — long run: 10km treadmill + 45min elliptical Z2</li>
+      <li>T3 Signal: Treadmill 10km + gym strength session</li>
+      <li>T8+ Signal: HOME only — yoga, bands, dead hang from door frame</li>
+      <li>No run sub for long runs: Building stairs (30 floors × 3 = solid workout)</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ═══════════════════ PHASE 1: BASE ═══════════════════ -->
+<h2>📅 PHASE 1: BASE — March 9–April 5 (Weeks 1–4) · Great weather! Train outdoors freely.</h2>
+
+<!-- WEEK 1 -->
+<div class="wcard">
+  <div class="wh wh-b"><span>🔵 WEEK 1 — Mar 9–15 · BASE · Start strength at 30%</span><span class="wkm">~28 km running</span></div>
+  <div class="wg">
+    <div class="dc"><div class="dn">MON 9</div>
+      <div class="act aup"><div class="at">💪 Upper A</div><div class="as">45 min gym</div><div class="as">See strength table above</div><div class="as">+10 min stretch after</div></div></div>
+    <div class="dc"><div class="dn">TUE 10</div>
+      <div class="act at2"><div class="at">🏃 8 km Tempo</div><div class="as">2 km easy Z2</div><div class="as">4 km tempo Z4 (151–164)</div><div class="as">2 km easy Z2</div><div class="ashoe">👟 ASICS Sky Paris (125.5→133.5 km)</div></div></div>
+    <div class="dc"><div class="dn">WED 11</div>
+      <div class="act alo"><div class="at">🦵 Lower + Core</div><div class="as">45 min gym</div><div class="as">See strength table</div></div></div>
+    <div class="dc"><div class="dn">THU 12</div>
+      <div class="act ae"><div class="at">🏃 6 km Easy</div><div class="as">Z2 only — 125–138 bpm</div><div class="as">Talk in full sentences!</div><div class="ashoe">👟 Brooks GM (283.5→289.5) RETIRING</div></div></div>
+    <div class="dc"><div class="dn">FRI 13</div>
+      <div class="act aup"><div class="at">💪 Upper B</div><div class="as">30 min gym</div><div class="as">+10 min mobility</div></div></div>
+    <div class="dc"><div class="dn">SAT 14</div>
+      <div class="act al"><div class="at">🏃 14 km Long</div><div class="as">All Z2 · 7:00–7:30/km</div><div class="as">1 gel at 7 km · carry water</div><div class="ashoe">👟 NB SC Trainer (174.6→188.6 km)</div></div></div>
+    <div class="dc"><div class="dn">SUN 15</div>
+      <div class="act awk"><div class="at">⛰️ 45 min Walk</div><div class="as">Victoria Peak or Bowen Rd</div><div class="as">Uphill = free strength training!</div><div class="ashoe">👟 Li-ning Hiking</div></div></div>
+  </div>
+</div>
+
+<!-- WEEK 2 -->
+<div class="wcard">
+  <div class="wh wh-b"><span>🔵 WEEK 2 — Mar 16–22 · BASE · Retire Brooks this week</span><span class="wkm">~31 km running</span></div>
+  <div class="wg">
+    <div class="dc"><div class="dn">MON 16</div>
+      <div class="act aup"><div class="at">💪 Upper A</div><div class="as">45 min · add 1 kg where Wk 1 felt easy</div></div></div>
+    <div class="dc"><div class="dn">TUE 17</div>
+      <div class="act at2"><div class="at">🏃 9 km Tempo</div><div class="as">2 km easy + 5 km Z4 + 2 km easy</div><div class="ashoe">👟 ASICS Sky Paris (133.5→142.5 km — 2nd last run!)</div></div></div>
+    <div class="dc"><div class="dn">WED 18</div>
+      <div class="act alo"><div class="at">🦵 Lower + Core</div><div class="as">45 min gym</div></div></div>
+    <div class="dc"><div class="dn">THU 19</div>
+      <div class="act ae"><div class="at">🏃 6 km Easy</div><div class="as">Easy Z2</div><div class="ashoe">👟 Brooks GM (289.5→295.5 km) · PENULTIMATE RUN</div></div></div>
+    <div class="dc"><div class="dn">FRI 20</div>
+      <div class="act aup"><div class="at">💪 Upper B</div><div class="as">30 min + mobility</div></div></div>
+    <div class="dc"><div class="dn">SAT 21</div>
+      <div class="act al"><div class="at">🏃 16 km Long</div><div class="as">Z2 throughout</div><div class="as">Gel @ 8 km + 13 km</div><div class="ashoe">👟 NB SC Trainer (188.6→204.6 km)</div></div></div>
+    <div class="dc"><div class="dn">SUN 22</div>
+      <div class="act awk"><div class="at">⛰️ 50 min Walk</div><div class="as">Shek O or Dragon's Back</div><div class="ashoe">👟 Li-ning Hiking</div></div></div>
+  </div>
+</div>
+
+<!-- WEEK 3 -->
+<div class="wcard">
+  <div class="wh wh-b"><span>🔵 WEEK 3 — Mar 23–29 · BASE · ASICS + Brooks both retired this week</span><span class="wkm">~35 km running</span></div>
+  <div class="wg">
+    <div class="dc"><div class="dn">MON 23</div>
+      <div class="act aup"><div class="at">💪 Upper A</div><div class="as">45 min · progress weights to 35% if ready</div></div></div>
+    <div class="dc"><div class="dn">TUE 24</div>
+      <div class="act at2"><div class="at">🏃 10 km Intervals</div><div class="as">2 km WU + 6 × 800 m Z5 + 2 km CD</div><div class="as">Rest 90 sec between 800 s</div><div class="ashoe">👟 ASICS Sky Paris (142.5→152.5 km) RETIRE ✅</div></div></div>
+    <div class="dc"><div class="dn">WED 25</div>
+      <div class="act alo"><div class="at">🦵 Lower + Core</div><div class="as">45 min gym</div></div></div>
+    <div class="dc"><div class="dn">THU 26</div>
+      <div class="act ae"><div class="at">🏃 7 km Easy</div><div class="as">Z2 · HR 125–138</div><div class="ashoe">👟 Brooks GM (295.5→302.5 km) RETIRE ✅</div></div></div>
+    <div class="dc"><div class="dn">FRI 27</div>
+      <div class="act aup"><div class="at">💪 Upper B</div><div class="as">30 min + 10 min mobility</div></div></div>
+    <div class="dc"><div class="dn">SAT 28</div>
+      <div class="act al"><div class="at">🏃 18 km Long</div><div class="as">Z2 · 7:00–7:30/km</div><div class="as">Gel @ 7 + 14 km</div><div class="ashoe">👟 NB SC Trainer (204.6→222.6 km)</div></div></div>
+    <div class="dc"><div class="dn">SUN 29</div>
+      <div class="act awk"><div class="at">⛰️ 55 min Hike</div><div class="as">Dragon's Back or Lantau</div><div class="ashoe">👟 Li-ning Hiking</div></div></div>
+  </div>
+</div>
+
+<!-- WEEK 4 RECOVERY -->
+<div class="wcard">
+  <div class="wh wh-rc"><span>⬛ WEEK 4 — Mar 30–Apr 5 · RECOVERY WEEK · Cut back volume by 30%</span><span class="wkm">~24 km running</span></div>
+  <div class="wg">
+    <div class="dc"><div class="dn">MON 30</div>
+      <div class="act aup"><div class="at">💪 Upper A Light</div><div class="as">30 min only</div><div class="as">Same weights as Wk 2 — no increase</div></div></div>
+    <div class="dc"><div class="dn">TUE 31</div>
+      <div class="act ae"><div class="at">🏃 7 km Easy</div><div class="as">Z2 only — no tempo today</div><div class="ashoe">👟 Nike Vomero (81.3→88.3 km)</div></div></div>
+    <div class="dc"><div class="dn">WED 1 APR</div>
+      <div class="act alo"><div class="at">🦵 Lower Light</div><div class="as">30 min · same weights as Wk 2</div></div></div>
+    <div class="dc"><div class="dn">THU 2</div>
+      <div class="act ae"><div class="at">🏃 5 km Easy</div><div class="as">Very easy — just moving legs</div><div class="ashoe">👟 Nike Vomero (88.3→93.3 km)</div></div></div>
+    <div class="dc"><div class="dn">FRI 3</div>
+      <div class="act aup"><div class="at">💪 Upper B</div><div class="as">30 min + mobility</div></div></div>
+    <div class="dc"><div class="dn">SAT 4</div>
+      <div class="act al"><div class="at">🏃 12 km Easy</div><div class="as">Recovery long run · just Z2</div><div class="as">1 gel at 7 km to practise</div><div class="ashoe">👟 NB SC Trainer (222.6→234.6 km)</div></div></div>
+    <div class="dc"><div class="dn">SUN 5</div>
+      <div class="act awk"><div class="at">⛰️ 40 min Walk</div><div class="as">Shorter today — flatter OK</div><div class="ashoe">👟 Li-ning Hiking</div></div></div>
+  </div>
+</div>
+
+<!-- ═══════════════════ PHASE 2: BUILD ═══════════════════ -->
+<h2>📅 PHASE 2: BUILD — April 6–May 3 (Weeks 5–8) · Pool open! Introduce marathon pace running.</h2>
+
+<!-- WEEK 5 -->
+<div class="wcard">
+  <div class="wh wh-bu"><span>🟢 WEEK 5 — Apr 6–12 · BUILD · First swim! Progress weights to 45%</span><span class="wkm">~38 km running</span></div>
+  <div class="wg">
+    <div class="dc"><div class="dn">MON 6</div>
+      <div class="act aup"><div class="at">💪 Upper A</div><div class="as">45 min · up to 45% weights</div></div></div>
+    <div class="dc"><div class="dn">TUE 7</div>
+      <div class="act at2"><div class="at">🏃 10 km MP Run</div><div class="as">2 easy + 6 km @MP (138–151) + 2 easy</div><div class="ashoe">👟 PUMA Fast-R Nitro (J) (60.7→70.7 km)</div></div></div>
+    <div class="dc"><div class="dn">WED 8</div>
+      <div class="act alo"><div class="at">🦵 Lower + Core</div><div class="as">45 min · 45% weights</div></div></div>
+    <div class="dc"><div class="dn">THU 9</div>
+      <div class="act asw"><div class="at">🏊 FIRST SWIM!</div><div class="as">50m pool · 1000 m easy</div><div class="as">Any stroke · just relax · pool open 🎉</div></div></div>
+    <div class="dc"><div class="dn">FRI 10</div>
+      <div class="act aup"><div class="at">💪 Upper B</div><div class="as">30 min + 10 min mobility</div></div></div>
+    <div class="dc"><div class="dn">SAT 11</div>
+      <div class="act al"><div class="at">🏃 20 km Long</div><div class="as">Z2 · Start by 7 am 🌡️ April</div><div class="as">Gel @ 7 + 13 km</div><div class="ashoe">👟 NB SC Trainer (234.6→254.6 km)</div></div></div>
+    <div class="dc"><div class="dn">SUN 12</div>
+      <div class="act awk"><div class="at">⛰️ 60 min Hike</div><div class="as">Start by 7:30 am — getting warmer</div><div class="ashoe">👟 Li-ning Hiking</div></div></div>
+  </div>
+</div>
+
+<!-- WEEK 6 -->
+<div class="wcard">
+  <div class="wh wh-bu"><span>🟢 WEEK 6 — Apr 13–19 · BUILD</span><span class="wkm">~41 km running</span></div>
+  <div class="wg">
+    <div class="dc"><div class="dn">MON 13</div>
+      <div class="act aup"><div class="at">💪 Upper A</div><div class="as">45 min gym</div></div></div>
+    <div class="dc"><div class="dn">TUE 14</div>
+      <div class="act at2"><div class="at">🏃 11 km MP Run</div><div class="as">2 easy + 7 km @MP + 2 easy</div><div class="ashoe">👟 Adidas Adizero PX3 (86.6→97.6 km)</div></div></div>
+    <div class="dc"><div class="dn">WED 15</div>
+      <div class="act alo"><div class="at">🦵 Lower + Core</div><div class="as">45 min · increase weights</div></div></div>
+    <div class="dc"><div class="dn">THU 16</div>
+      <div class="act ae"><div class="at">🏃 8 km Easy</div><div class="as">Evening preferred · 22–26°C</div><div class="ashoe">👟 Nike Vomero (93→101 km)</div></div></div>
+    <div class="dc"><div class="dn">FRI 17</div>
+      <div class="act aup"><div class="at">💪 Upper B</div><div class="as">30 min + mobility</div></div></div>
+    <div class="dc"><div class="dn">SAT 18</div>
+      <div class="act al"><div class="at">🏃 22 km Long</div><div class="as">🌡️ Start by 6:30 am</div><div class="as">Gel @ 7 + 14 + 19 km</div><div class="ashoe">👟 NB SC Trainer (254.6→276.6 km)</div></div></div>
+    <div class="dc"><div class="dn">SUN 19</div>
+      <div class="act awk"><div class="at">⛰️ 60 min Hike</div><div class="as">Start by 7 am — heat rising</div><div class="ashoe">👟 Li-ning Hiking</div></div></div>
+  </div>
+</div>
+
+<!-- WEEK 7 -->
+<div class="wcard">
+  <div class="wh wh-bu"><span>🟢 WEEK 7 — Apr 20–26 · BUILD · NB SC Trainer retires after Sat!</span><span class="wkm">~44 km running</span></div>
+  <div class="wg">
+    <div class="dc"><div class="dn">MON 20</div>
+      <div class="act aup"><div class="at">💪 Upper A</div><div class="as">45 min · up to 55% weights</div></div></div>
+    <div class="dc"><div class="dn">TUE 21</div>
+      <div class="act at2"><div class="at">🏃 11 km Intervals</div><div class="as">WU 2 km + 6 × 800 m Z5 + CD 2 km</div><div class="ashoe">👟 Adidas Adizero PX3 (97.6→108.6 km)</div></div></div>
+    <div class="dc"><div class="dn">WED 22</div>
+      <div class="act alo"><div class="at">🦵 Lower + Core</div><div class="as">45 min gym</div></div></div>
+    <div class="dc"><div class="dn">THU 23</div>
+      <div class="act ae"><div class="at">🏃 8 km Easy</div><div class="as">🌡️ 26–28°C · Evening ONLY</div><div class="as">HR zones — forget pace!</div><div class="ashoe">👟 Nike Vomero (101→109 km)</div></div></div>
+    <div class="dc"><div class="dn">FRI 24</div>
+      <div class="act aup"><div class="at">💪 Upper B</div><div class="as">30 min + mobility</div></div></div>
+    <div class="dc"><div class="dn">SAT 25</div>
+      <div class="act al"><div class="at">🏃 25 km Long</div><div class="as">🌅 START 6:30 am!</div><div class="as">🌡️ Z2 only — HR &lt;138 strict</div><div class="as">Gel @ 7 + 14 + 20 km</div><div class="aw">⚡ NB SC Trainer (276.6→301.6 km) RETIRE ✅</div></div></div>
+    <div class="dc"><div class="dn">SUN 26</div>
+      <div class="act awk"><div class="at">⛰️ 65 min Hike</div><div class="as">Morning ONLY — hot!</div><div class="ashoe">👟 Li-ning Hiking</div></div></div>
+  </div>
+</div>
+
+<!-- WEEK 8 RECOVERY -->
+<div class="wcard">
+  <div class="wh wh-rc"><span>⬛ WEEK 8 — Apr 27–May 3 · RECOVERY · Adidas Prime X Strung 2 debuts</span><span class="wkm">~30 km running</span></div>
+  <div class="wg">
+    <div class="dc"><div class="dn">MON 27</div>
+      <div class="act aup"><div class="at">💪 Upper A Light</div><div class="as">30 min · hold weights — no increase</div></div></div>
+    <div class="dc"><div class="dn">TUE 28</div>
+      <div class="act ae"><div class="at">🏃 8 km Easy</div><div class="as">Z2 only today</div><div class="ashoe">👟 Adidas Adizero PX3 (108.6→116.6 km)</div></div></div>
+    <div class="dc"><div class="dn">WED 29</div>
+      <div class="act alo"><div class="at">🦵 Lower Light</div><div class="as">30 min</div></div></div>
+    <div class="dc"><div class="dn">THU 30</div>
+      <div class="act ae"><div class="at">🏃 6 km Easy</div><div class="as">Very easy · rest week</div><div class="ashoe">👟 Nike Vomero (109→115 km)</div></div></div>
+    <div class="dc"><div class="dn">FRI 1 MAY</div>
+      <div class="act aup"><div class="at">💪 Upper B</div><div class="as">30 min + mobility</div></div></div>
+    <div class="dc"><div class="dn">SAT 2</div>
+      <div class="act al"><div class="at">🏃 16 km Easy</div><div class="as">Recovery long run</div><div class="as">1 gel practice</div><div class="aw">👟 Adidas Prime X Strung 2 (BRAND NEW debut! 0→16 km)</div></div></div>
+    <div class="dc"><div class="dn">SUN 3</div>
+      <div class="act awk"><div class="at">⛰️ 45 min Walk</div><div class="as">Short — rest week</div><div class="ashoe">👟 Li-ning Hiking</div></div></div>
+  </div>
+</div>
+
+<!-- ═══════════════════ PHASE 3: PEAK ═══════════════════ -->
+<h2>📅 PHASE 3: PEAK — May 4–June 7 (Weeks 9–13) · 🌡️ HOT + HUMID — All long runs before 6 am!</h2>
+
+<!-- WEEK 9 BRISBANE -->
+<div class="wcard">
+  <div class="wh wh-p"><span>🟠 WEEK 9 — May 4–10 · BRISBANE RELAY ✈️ · Treat as race-pace long run</span><span class="wkm">~36 km + relay</span></div>
+  <div class="wg">
+    <div class="dc"><div class="dn">MON 4</div>
+      <div class="act aup"><div class="at">💪 Upper A</div><div class="as">45 min · 60% weights</div></div></div>
+    <div class="dc"><div class="dn">TUE 5</div>
+      <div class="act at2"><div class="at">🏃 12 km MP</div><div class="as">2 easy + 8 km @MP + 2 easy</div><div class="ashoe">👟 Adidas Adizero PX3 (116.6→128.6 km)</div></div></div>
+    <div class="dc"><div class="dn">WED 6</div>
+      <div class="act alo"><div class="at">🦵 Lower + Core</div><div class="as">45 min gym</div></div></div>
+    <div class="dc"><div class="dn">THU 7</div>
+      <div class="act atv"><div class="at">✈️ Fly HK→Brisbane</div><div class="as">REST · light walk at airport</div><div class="as">Foam roll on plane</div><div class="as">Drink water — not alcohol!</div></div></div>
+    <div class="dc"><div class="dn">FRI 8</div>
+      <div class="act ae"><div class="at">🏃 3 km Shakeout</div><div class="as">Very easy · stretch legs after flight</div><div class="as">Brisbane ~22–24°C · lovely!</div><div class="ashoe">👟 Any trainer</div></div></div>
+    <div class="dc"><div class="dn">SAT 9</div>
+      <div class="act arel"><div class="at">⚡ BRISBANE RELAY</div><div class="as">21.1 km @ 80% effort</div><div class="as">Target: ~2:10–2:15</div><div class="as">Use gel strategy!</div><div class="ashoe">👟 On Cloudboom White (29.2→50.3 km)</div></div></div>
+    <div class="dc"><div class="dn">SUN 10</div>
+      <div class="act atv"><div class="at">✈️ Return to HK</div><div class="as">REST · foam roll</div><div class="as">Eat well on plane</div></div></div>
+  </div>
+</div>
+
+<!-- WEEK 10 -->
+<div class="wcard">
+  <div class="wh wh-p"><span>🟠 WEEK 10 — May 11–17 · PEAK 1 · 🌡️🌡️ HOT — start long run at 5:30 am!</span><span class="wkm">~48 km running</span></div>
+  <div class="wg">
+    <div class="dc"><div class="dn">MON 11</div>
+      <div class="act aup"><div class="at">💪 Upper A Light</div><div class="as">Recovery from Brisbane · 30 min</div></div></div>
+    <div class="dc"><div class="dn">TUE 12</div>
+      <div class="act ae"><div class="at">🏃 10 km Recovery</div><div class="as">Easy Z2 · 125–138 bpm only</div><div class="ashoe">👟 Nike Vomero (115→125 km)</div></div></div>
+    <div class="dc"><div class="dn">WED 13</div>
+      <div class="act alo"><div class="at">🦵 Lower + Core</div><div class="as">45 min gym</div></div></div>
+    <div class="dc"><div class="dn">THU 14</div>
+      <div class="act ae"><div class="at">🏃 8 km Easy</div><div class="as">🌡️ 28–30°C · HR zones ONLY</div><div class="as">Evening after 7:30 pm ideally</div><div class="ashoe">👟 Nike Vomero (125→133 km)</div></div></div>
+    <div class="dc"><div class="dn">FRI 15</div>
+      <div class="act aup"><div class="at">💪 Upper B</div><div class="as">30 min + mobility</div></div></div>
+    <div class="dc"><div class="dn">SAT 16</div>
+      <div class="act al"><div class="at">🏃 30 km Long</div><div class="as">🌅 START 5:30 am SHARP</div><div class="as">Z2 only · 4 gels + electrolytes</div><div class="as">🌡️ May = 28–30°C · pace irrelevant</div><div class="aw">⚡ Adidas Prime X Strung 2 (16→46 km)</div></div></div>
+    <div class="dc"><div class="dn">SUN 17</div>
+      <div class="act awk"><div class="at">⛰️ 70 min Hike</div><div class="as">Morning ONLY · before 8 am</div><div class="ashoe">👟 Li-ning Hiking</div></div></div>
+  </div>
+</div>
+
+<!-- WEEK 11 PEAK -->
+<div class="wcard">
+  <div class="wh wh-p"><span>🏔️ WEEK 11 — May 18–24 · PEAK 2 · HARDEST WEEK · 32 km at 5:30 am!</span><span class="wkm">~54 km running</span></div>
+  <div class="wg">
+    <div class="dc"><div class="dn">MON 18</div>
+      <div class="act aup"><div class="at">💪 Upper A</div><div class="as">45 min · 65% weights</div></div></div>
+    <div class="dc"><div class="dn">TUE 19</div>
+      <div class="act at2"><div class="at">🏃 13 km MP Run</div><div class="as">2 easy + 9 km @MP + 2 easy</div><div class="ashoe">👟 Adidas Adizero PX3 (128.6→141.6 km)</div></div></div>
+    <div class="dc"><div class="dn">WED 20</div>
+      <div class="act alo"><div class="at">🦵 Lower + Core</div><div class="as">45 min gym</div></div></div>
+    <div class="dc"><div class="dn">THU 21</div>
+      <div class="act ae"><div class="at">🏃 9 km Easy</div><div class="as">🌡️🌡️ Before 7 am OR after 8 pm</div><div class="as">HR zones ONLY · slow is right</div><div class="ashoe">👟 Nike Vomero (133→142 km)</div></div></div>
+    <div class="dc"><div class="dn">FRI 22</div>
+      <div class="act aup"><div class="at">💪 Upper B</div><div class="as">30 min + mobility</div></div></div>
+    <div class="dc"><div class="dn">SAT 23</div>
+      <div class="act al"><div class="at">🏃 32 km PEAK RUN</div><div class="as">🌅 START 5:30 am SHARP</div><div class="as">Z2 ONLY — HR &lt;138 all the way</div><div class="as">4 gels · electrolytes every 5 km</div><div class="aw">⚡ 🌡️ Jun heat imminent — HR only! Adidas Prime X Strung 2 (46→78 km)</div></div></div>
+    <div class="dc"><div class="dn">SUN 24</div>
+      <div class="act awk"><div class="at">⛰️ 75 min Hike</div><div class="as">6 am start — before real heat</div><div class="ashoe">👟 Li-ning Hiking</div></div></div>
+  </div>
+</div>
+
+<!-- WEEK 12 RECOVERY -->
+<div class="wcard">
+  <div class="wh wh-rc"><span>⬛ WEEK 12 — May 25–31 · RECOVERY · Second swim of plan</span><span class="wkm">~36 km running</span></div>
+  <div class="wg">
+    <div class="dc"><div class="dn">MON 25</div>
+      <div class="act aup"><div class="at">💪 Upper A Light</div><div class="as">30 min · hold weights</div></div></div>
+    <div class="dc"><div class="dn">TUE 26</div>
+      <div class="act ae"><div class="at">🏃 9 km Easy</div><div class="as">Recovery Z2 only</div><div class="ashoe">👟 Adidas Adizero PX3 (141.6→150.6 km) RETIRE ✅</div></div></div>
+    <div class="dc"><div class="dn">WED 27</div>
+      <div class="act alo"><div class="at">🦵 Lower + Core</div><div class="as">45 min gym</div></div></div>
+    <div class="dc"><div class="dn">THU 28</div>
+      <div class="act asw"><div class="at">🏊 Swim #2</div><div class="as">50m pool · 1200 m easy</div><div class="as">Great in this heat! Refreshing legs.</div></div></div>
+    <div class="dc"><div class="dn">FRI 29</div>
+      <div class="act aup"><div class="at">💪 Upper B</div><div class="as">30 min + mobility</div></div></div>
+    <div class="dc"><div class="dn">SAT 30</div>
+      <div class="act al"><div class="at">🏃 21 km Easy</div><div class="as">🌅 Start by 6 am</div><div class="as">2 gels · comfortable pace</div><div class="ashoe">👟 Adidas Prime X Strung 2 (78→99 km)</div></div></div>
+    <div class="dc"><div class="dn">SUN 31</div>
+      <div class="act awk"><div class="at">⛰️ 45 min Walk</div><div class="as">Short — rest week. Morning.</div><div class="ashoe">👟 Li-ning Hiking</div></div></div>
+  </div>
+</div>
+
+<!-- WEEK 13 SECOND PEAK -->
+<div class="wcard">
+  <div class="wh wh-p"><span>🏔️ WEEK 13 — Jun 1–7 · PEAK 3 · 🌡️🌡️🌡️ EXTREME HEAT · June = hottest month in HK</span><span class="wkm">~54 km running</span></div>
+  <div class="wg">
+    <div class="dc"><div class="dn">MON 1</div>
+      <div class="act aup"><div class="at">💪 Upper A</div><div class="as">45 min · 70% weights</div></div></div>
+    <div class="dc"><div class="dn">TUE 2</div>
+      <div class="act at2"><div class="at">🏃 13 km Race Sim</div><div class="as">3 km WU + 7 km @MP + 3 km CD</div><div class="as">Full gel protocol — practice!</div><div class="ashoe">👟 PUMA Fast-R Nitro (60.7→73.7 km)</div></div></div>
+    <div class="dc"><div class="dn">WED 3</div>
+      <div class="act alo"><div class="at">🦵 Lower + Core</div><div class="as">45 min gym</div></div></div>
+    <div class="dc"><div class="dn">THU 4</div>
+      <div class="act ae"><div class="at">🏃 9 km Easy</div><div class="as">🌡️🌡️ BEFORE 6:30 am ONLY</div><div class="as">Jun = 30–32°C. Do not run at noon!</div><div class="ashoe">👟 Nike Vomero (142→151 km)</div></div></div>
+    <div class="dc"><div class="dn">FRI 5</div>
+      <div class="act aup"><div class="at">💪 Upper B</div><div class="as">30 min + mobility</div></div></div>
+    <div class="dc"><div class="dn">SAT 6</div>
+      <div class="act al"><div class="at">🏃 32 km PEAK RUN</div><div class="as">🌅 START 5:30 am LATEST</div><div class="as">🌡️🌡️ Jun 87% humidity · Z2 ONLY</div><div class="as">4 gels + electrolytes every 4 km</div><div class="aw">⚡ ICE WATER bottles if possible! Adidas Prime X Strung 2 (99→131 km)</div></div></div>
+    <div class="dc"><div class="dn">SUN 7</div>
+      <div class="act awk"><div class="at">⛰️ 75 min Hike</div><div class="as">6 am start MAXIMUM</div><div class="ashoe">👟 Li-ning Hiking</div></div></div>
+  </div>
+</div>
+
+<!-- ═══════════════════ PHASE 4: TAPER ═══════════════════ -->
+<h2>📅 PHASE 4: TAPER — June 8–28 (Weeks 14–16) · Reduce volume. Trust the training. Legs feel flat = NORMAL.</h2>
+
+<!-- WEEK 14 -->
+<div class="wcard">
+  <div class="wh wh-t"><span>🟣 WEEK 14 — Jun 8–14 · TAPER 1 · Volume down 30%</span><span class="wkm">~38 km running</span></div>
+  <div class="wg">
+    <div class="dc"><div class="dn">MON 8</div>
+      <div class="act aup"><div class="at">💪 Upper A Light</div><div class="as">30 min · hold weights</div></div></div>
+    <div class="dc"><div class="dn">TUE 9</div>
+      <div class="act at2"><div class="at">🏃 10 km MP</div><div class="as">2 easy + 6 km @MP + 2 easy</div><div class="ashoe">👟 PUMA Fast-R Nitro (73.7→83.7 km)</div></div></div>
+    <div class="dc"><div class="dn">WED 10</div>
+      <div class="act alo"><div class="at">🦵 Lower Light</div><div class="as">30 min gym</div></div></div>
+    <div class="dc"><div class="dn">THU 11</div>
+      <div class="act ae"><div class="at">🏃 6 km Easy</div><div class="as">🌡️ Morning only</div><div class="ashoe">👟 Nike Vomero (151→157 km)</div></div></div>
+    <div class="dc"><div class="dn">FRI 12</div>
+      <div class="act aup"><div class="at">💪 Upper B</div><div class="as">30 min + mobility</div></div></div>
+    <div class="dc"><div class="dn">SAT 13</div>
+      <div class="act al"><div class="at">🏃 22 km Easy</div><div class="as">🌅 6 am start</div><div class="as">Easy Z2 · 2 gels practice</div><div class="ashoe">👟 Adidas Prime X Strung 2 (131→153 km)</div></div></div>
+    <div class="dc"><div class="dn">SUN 14</div>
+      <div class="act awk"><div class="at">⛰️ 60 min Walk</div><div class="as">Easy pace · enjoy the trails</div><div class="ashoe">👟 Li-ning Hiking</div></div></div>
+  </div>
+</div>
+
+<!-- WEEK 15 -->
+<div class="wcard">
+  <div class="wh wh-t"><span>🟣 WEEK 15 — Jun 15–21 · TAPER 2 · Volume down another 25%</span><span class="wkm">~29 km running</span></div>
+  <div class="wg">
+    <div class="dc"><div class="dn">MON 15</div>
+      <div class="act aup"><div class="at">💪 Upper A Light</div><div class="as">20 min only · very light weights</div></div></div>
+    <div class="dc"><div class="dn">TUE 16</div>
+      <div class="act at2"><div class="at">🏃 8 km Tune-Up</div><div class="as">2 easy + 4 km @MP + 2 easy</div><div class="ashoe">👟 On Cloudboom White (preview GC Half shoe) (50.3→58.3 km)</div></div></div>
+    <div class="dc"><div class="dn">WED 17</div>
+      <div class="act alo"><div class="at">🦵 Lower Very Light</div><div class="as">20 min · just maintaining</div></div></div>
+    <div class="dc"><div class="dn">THU 18</div>
+      <div class="act ae"><div class="at">🏃 5 km Easy</div><div class="as">Very easy · morning</div><div class="ashoe">👟 Nike Vomero (157→162 km)</div></div></div>
+    <div class="dc"><div class="dn">FRI 19</div>
+      <div class="act aup"><div class="at">💪 Upper B</div><div class="as">20 min + mobility</div></div></div>
+    <div class="dc"><div class="dn">SAT 20</div>
+      <div class="act al"><div class="at">🏃 16 km Easy</div><div class="as">🌅 6 am start</div><div class="as">Gel @ 8 km only</div><div class="ashoe">👟 Adidas Prime X Strung 2 (153→169 km)</div></div></div>
+    <div class="dc"><div class="dn">SUN 21</div>
+      <div class="act awk"><div class="at">⛰️ 45 min Walk</div><div class="as">Short · morning · enjoy!</div><div class="ashoe">👟 Li-ning Hiking</div></div></div>
+  </div>
+</div>
+
+<!-- WEEK 16 FINAL TAPER -->
+<div class="wcard">
+  <div class="wh wh-t"><span>🟣 WEEK 16 — Jun 22–28 · FINAL TAPER · Legs will feel heavy — this is NORMAL. Trust it.</span><span class="wkm">~16 km running</span></div>
+  <div class="wg">
+    <div class="dc"><div class="dn">MON 22</div>
+      <div class="act alo"><div class="at">🦵 Lower Minimal</div><div class="as">15 min only · BW + bands only</div></div></div>
+    <div class="dc"><div class="dn">TUE 23</div>
+      <div class="act ae"><div class="at">🏃 5 km Easy + strides</div><div class="as">4 × 100 m at race pace in middle</div><div class="ashoe">👟 On Cloudboom White (58.3→63.3 km)</div></div></div>
+    <div class="dc"><div class="dn">WED 24</div>
+      <div class="act aup"><div class="at">💪 Upper A Minimal</div><div class="as">15 min · light · maintenance only</div></div></div>
+    <div class="dc"><div class="dn">THU 25</div>
+      <div class="act ae"><div class="at">🏃 3 km Shakeout</div><div class="as">Very easy · just moving · morning</div><div class="ashoe">👟 Any trainer</div></div></div>
+    <div class="dc"><div class="dn">FRI 26</div>
+      <div class="act art"><div class="at">💤 REST</div><div class="as">Pre-flight day</div><div class="as">Foam roll · good sleep · pack bags</div></div></div>
+    <div class="dc"><div class="dn">SAT 27</div>
+      <div class="act ae"><div class="at">🏃 8 km Easy + strides</div><div class="as">4 × 100 m race pace</div><div class="as">Last workout! Feel the spring in legs.</div><div class="ashoe">👟 Nike Alphafly 3 (preview GC Full shoe) (12.2→20.2 km)</div></div></div>
+    <div class="dc"><div class="dn">SUN 28</div>
+      <div class="act art"><div class="at">💤 REST</div><div class="as">Pack · carb load begins</div><div class="as">Pasta + rice tonight</div></div></div>
+  </div>
+</div>
+
+<!-- ═══════════════════ RACE WEEK ═══════════════════ -->
+<h2>📅 WEEK 17: RACE WEEK — June 29–July 5 · Gold Coast Double!</h2>
+<div class="wcard">
+  <div class="wh wh-r"><span>🟣 WEEK 17 — Jun 29–Jul 5 · RACE WEEK · The reason for all the training!</span><span class="wkm">🏁 RACE</span></div>
+  <div class="wg">
+    <div class="dc"><div class="dn">MON 29</div>
+      <div class="act art"><div class="at">💤 REST</div><div class="as">Carb load day 1</div><div class="as">Rice · pasta · no big walks</div></div></div>
+    <div class="dc"><div class="dn">TUE 30</div>
+      <div class="act ae"><div class="at">🏃 3 km Easy Jog</div><div class="as">Very easy · just to feel loose</div><div class="as">Carb load day 2</div></div></div>
+    <div class="dc"><div class="dn">WED 1 JUL</div>
+      <div class="act atv"><div class="at">✈️ Fly HK→Gold Coast</div><div class="as">Arrive · walk bib pick-up</div><div class="as">Drink water on flight</div></div></div>
+    <div class="dc"><div class="dn">THU 2</div>
+      <div class="act ae"><div class="at">🏃 3 km Shakeout</div><div class="as">On Gold Coast race course</div><div class="as">4 × 100 m race-pace strides</div><div class="ashoe">👟 Race day shoes preview</div></div></div>
+    <div class="dc"><div class="dn">FRI 3</div>
+      <div class="act art"><div class="at">💤 REST + Carbs</div><div class="as">Final carb load · rest legs</div><div class="as">GC is flat 128m — you know this course! (4:47 in 2025)</div></div></div>
+    <div class="dc"><div class="dn">SAT 4</div>
+      <div class="act arc"><div class="at">🏃 GC HALF MARATHON</div><div class="as">Target: 2:00–2:05</div><div class="as">CONSERVATIVE — big race tomorrow!</div><div class="as">2 gels · drink EVERY station</div><div class="ashoe">👟 On Cloudboom White (63.3→84.4 km)</div></div></div>
+    <div class="dc"><div class="dn">SUN 5</div>
+      <div class="act arc"><div class="at">🏃 GC FULL MARATHON</div><div class="as">Target: 4:30 (6:24/km)</div><div class="as">First 21 km: SLOW (6:40/km)</div><div class="as">5 gels · drink every station</div><div class="ashoe">👟 Nike Alphafly 3 (20.2→62.4 km)</div></div></div>
+  </div>
+</div>
+
+<!-- ═══════════════════ POST GC BRIEF PLAN ═══════════════════ -->
+<h2>📅 Post Gold Coast → Sydney → Berlin → Amsterdam (Brief Overview)</h2>
+<div class="ig">
+  <div class="card"><h3>🔵 SYDNEY — Aug 30 (8 weeks post-GC)</h3>
+    <table>
+      <tr><td>Wk 18 (Jul 6–12)</td><td>Full rest + recovery. No running. Swim + walk only.</td></tr>
+      <tr><td>Wk 19–21 (Jul 13–Aug 2)</td><td>Easy rebuild: 25–35km/wk. No intervals. Body repairs.</td></tr>
+      <tr><td>Wk 22–24 (Aug 3–23)</td><td>Moderate: 35–42km/wk. Some tempo. No peak long runs.</td></tr>
+      <tr><td>Wk 25 (Aug 24–30)</td><td>Sydney taper + race. Target: 4:30–4:45.</td></tr>
+      <tr><td>Shoe</td><td>On Cloudboom Strike Green (5.1→47.3 km) ✅</td></tr>
+    </table>
+  </div>
+  <div class="card"><h3>🔵 BERLIN — Sep 27 (4 weeks post-Sydney)</h3>
+    <table>
+      <tr><td>Wk 26–27 (Aug 31–Sep 14)</td><td>Easy recovery only: 20–25km/wk. Body is tired. REST.</td></tr>
+      <tr><td>Wk 28 (Sep 15–21)</td><td>2–3 light runs + 1 tempo. No long run.</td></tr>
+      <tr><td>Wk 29 (Sep 22–27)</td><td>Berlin race week. 2 shakeouts then race.</td></tr>
+      <tr><td>Shoe</td><td>Adidas Pro Evo 1 (0→42.2 km) ✅ Brand new!</td></tr>
+      <tr><td>Note</td><td>Treat Berlin as a CELEBRATION run. Don't race hard.</td></tr>
+    </table>
+  </div>
+  <div class="card"><h3>🔵 AMSTERDAM — ~Oct 18 (3 weeks post-Berlin)</h3>
+    <table>
+      <tr><td>Wk 30–31 (Sep 28–Oct 12)</td><td>Rest. Easy runs only. 15–20km/wk max.</td></tr>
+      <tr><td>Wk 32 (~Oct 13–18)</td><td>Amsterdam race week. 2 shakeouts then race.</td></tr>
+      <tr><td>Shoe</td><td>On Cloudboom White (84.4→126.6 km) ✅</td></tr>
+      <tr><td>Note</td><td>You will be tired. This is a FINISH line run, not a race.</td></tr>
+    </table>
+  </div>
+  <div class="card"><h3>⚠️ Key Cumulative Fatigue Warning</h3>
+    <table>
+      <tr><td>Your pattern</td><td>Times declining: Best 4:17 (Dec 2024) → 4:51 (Jan 2026)</td></tr>
+      <tr><td>Cause</td><td>13 races in 18 months = chronic residual fatigue</td></tr>
+      <tr><td>Fix</td><td>Proper taper + THIS structured base = recovery</td></tr>
+      <tr><td>Realistic GC target</td><td>4:25–4:35 with this plan executed well</td></tr>
+      <tr><td>Berlin/Amsterdam</td><td>4:45–5:00 is fine and safe given sequence</td></tr>
+    </table>
+  </div>
+</div>
+
+<div class="note" style="margin-top:8px;">📌 <strong>Medical reminders:</strong> Annual ECG check-up. Liver ultrasound (fatty liver concern). DEXA bone scan (bone density baseline at 51). Physio assessment for right shoulder and right knee before Week 5. These are smart precautions, not emergencies.</div>
+
+</body>
+</html>
